@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Staff Portal Login — Chalk & Chauser</title>
   <link rel="icon" type="image/jpeg" href="/images/logo.jpg">
-  <link rel="stylesheet" href="/css/school.css">
-  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/school.css?v={{ @filemtime(public_path('css/school.css')) }}">
+  <link rel="stylesheet" href="/css/admin.css?v={{ @filemtime(public_path('css/admin.css')) }}">
 </head>
 <body style="background: var(--clr-bg); display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px;">
 

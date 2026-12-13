@@ -10,7 +10,7 @@
   <meta property="og:description" content="@yield('meta_description', 'Dedicated to Standards of Excellence')">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/jpeg" href="/images/logo.jpg">
-  <link rel="stylesheet" href="/css/school.css">
+  <link rel="stylesheet" href="/css/school.css?v={{ @filemtime(public_path('css/school.css')) }}">
   @stack('head')
 </head>
 <body>
@@ -34,7 +34,7 @@
     </div>
   </div>
 
-  <script src="/js/school.js"></script>
+  <script src="/js/school.js?v={{ @filemtime(public_path('js/school.js')) }}"></script>
   @stack('scripts')
 </body>
 </html>

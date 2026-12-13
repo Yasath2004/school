@@ -4,7 +4,7 @@
 @section('page_title', 'Admissions Enquiry Details')
 
 @section('content')
-  <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+  <div class="admin-detail-grid">
     <div class="admin-card">
       <div class="admin-card__header">
         <h3 class="admin-card__title">Inquiry Details (#{{ $enquiry->id }})</h3>

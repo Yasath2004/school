@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>@yield('title', 'Admin') — C&C School Dashboard</title>
   <link rel="icon" type="image/jpeg" href="/images/logo.jpg">
-  <link rel="stylesheet" href="/css/school.css">
-  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/school.css?v={{ @filemtime(public_path('css/school.css')) }}">
+  <link rel="stylesheet" href="/css/admin.css?v={{ @filemtime(public_path('css/admin.css')) }}">
 </head>
 <body>
 
   {{-- Admin Sidebar --}}
   <aside class="admin-sidebar" id="adminSidebar">
     <div class="admin-sidebar__logo">
-      <img src="/images/logo.jpg" alt="School Logo">
+      <img src="/images/logo.jpg" alt="School Logo" width="44" height="44">
       <div>
-        <div class="admin-sidebar__logo-text">C&C School</div>
+        <div class="admin-sidebar__logo-text">C&amp;C School</div>
         <div class="admin-sidebar__logo-sub">Admin Dashboard</div>
       </div>
     </div>
@@ -40,7 +40,7 @@
       <div class="admin-sidebar__section-label">Content</div>
       <a href="{{ route('admin.events.index') }}" class="{{ request()->routeIs('admin.events.*') ? 'active' : '' }}">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5M6 7.5h3v3H6v-3Z" /></svg>
-        Events & News
+        Events &amp; News
       </a>
       <a href="{{ route('admin.gallery.index') }}" class="{{ request()->routeIs('admin.gallery.*') ? 'active' : '' }}">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg>
@@ -64,11 +64,9 @@
       <div class="admin-sidebar__section-label">Account</div>
       <form method="POST" action="{{ route('logout') }}">
         @csrf
-        <button type="submit" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;" class="admin-sidebar__nav a">
-          <a href="#" onclick="this.closest('form').submit()" style="color:rgba(255,255,255,0.6);">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15" /></svg>
-            Logout
-          </a>
+        <button type="submit">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15" /></svg>
+          Logout
         </button>
       </form>
     </nav>
@@ -83,7 +81,8 @@
         </button>
         <h1 style="font-size:1.05rem;font-weight:700;color:#0A0A2E;">@yield('page_title', 'Dashboard')</h1>
       </div>
-      <div style="display:flex;align-items:center;gap:12px;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <a href="{{ route('home', ['lang' => 'en']) }}" target="_blank" class="admin-btn admin-btn-secondary admin-btn-sm">View Site &nearr;</a>
         <span style="font-size:0.82rem;color:#6A6A9A;">{{ auth()->user()->name ?? 'Admin' }}</span>
         <div style="width:34px;height:34px;background:#1A1AE0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.85rem;font-weight:700;">{{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}</div>
       </div>

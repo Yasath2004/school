@@ -539,3 +539,19 @@ textarea.admin-form-control {
     white-space: nowrap;
   }
 }
+
+.mb-2 { margin-bottom: 16px; }
+.mb-4 { margin-bottom: 24px; }
+
+.admin-detail-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 960px) {
+  .admin-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
